@@ -77,12 +77,8 @@ Validation: `node --check web/app.js`. Manual browser checks: import playable an
 
 Paste a YouTube watch, share, Shorts or live-video link to save a video session. The embedded player offers captions when available; use its controls for playback and speed. Transcripts can be pasted and saved manually. Record your microphone while watching, then switch to your voice to compare. No captions are downloaded or analyzed. Embedded video contacts YouTube; recordings stay in IndexedDB. Use HTTPS or localhost, not file URLs. Some videos prohibit embedding. Mobile browsers may require pressing play inside the video after recording starts.
 
-### Deploy to Cloudflare Pages
+### Deploy to Cloudflare
 
-Pushing changes under `web/` to `main` runs `.github/workflows/deploy-web.yml`, which checks the JavaScript and deploys `web/` with Wrangler. It can also be started manually from the Actions tab. Required repository settings:
+The Cloudflare Worker `shadowing-app` is connected to this GitHub repository. Every push to `main` runs `npx wrangler deploy`, which publishes `web/` as static assets according to `wrangler.jsonc`.
 
-- Secret `CLOUDFLARE_API_TOKEN`: an API token with **Account → Cloudflare Pages → Edit**.
-- Secret `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
-- Variable `CLOUDFLARE_PAGES_PROJECT` (optional): the Pages project name, `shadowing` by default.
-
-To deploy from this machine instead, run `npx wrangler login` once, then `bash Scripts/deploy_web.sh [project-name]`.
+To deploy from this machine instead, run `npx wrangler login` once, then `bash Scripts/deploy_web.sh`.
